@@ -101,7 +101,6 @@ def home():
             <input
                 name="user_answer"
                 placeholder="올바른 문장을 입력하세요"
-                style="width:400px;"
             >
 
             <button type="submit">정답 확인</button>
@@ -124,52 +123,109 @@ def home():
     <html>
     <head>
         <meta charset="UTF-8">
-        <title>문장 배열 게임</title>
+        <title>문장 배열</title>
+
+        <style>
+            body {{
+                font-family: Arial, sans-serif;
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }}
+
+            .container {{
+                background-color: white;
+                padding: 25px;
+                border-radius: 10px;
+            }}
+
+            textarea {{
+                width: 100%;
+                height: 120px;
+                padding: 10px;
+                font-size: 16px;
+                box-sizing: border-box;
+            }}
+
+            input {{
+                width: 70%;
+                padding: 10px;
+                font-size: 16px;
+                box-sizing: border-box;
+            }}
+
+            button {{
+                padding: 10px 15px;
+                font-size: 16px;
+                cursor: pointer;
+            }}
+
+            .box {{
+                background-color: #fafafa;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 15px;
+                margin-top: 20px;
+            }}
+
+            .text {{
+                white-space: pre-wrap;
+                word-break: break-word;
+                overflow-wrap: break-word;
+                line-height: 1.8;
+            }}
+
+            .message {{
+                font-weight: bold;
+                font-size: 18px;
+            }}
+        </style>
     </head>
 
     <body>
 
-        <h2>문장 배열 게임</h2>
+        <div class="container">
 
-        <p>※ 6단어 이상의 문장을 입력하는 것을 추천합니다.</p>
+            <h1>문장 배열</h1>
 
-        <form method="post">
+            <p>※ 6단어 이상의 문장을 입력하는 것을 추천합니다.</p>
 
-            <input type="hidden" name="action" value="start">
+            <form method="post">
 
-            <p>영어 문장 입력</p>
+                <input type="hidden" name="action" value="start">
 
-            <textarea
-                name="eng_text"
-                rows="5"
-                cols="60"
-            ></textarea>
+                <p><b>영어 문장 입력</b></p>
 
-            <p>해석 입력</p>
+                <textarea name="eng_text"></textarea>
 
-            <textarea
-                name="kor_text"
-                rows="5"
-                cols="60"
-            ></textarea>
+                <p><b>해석 입력</b></p>
 
-            <br><br>
+                <textarea name="kor_text"></textarea>
 
-            <button type="submit">시작</button>
+                <br><br>
 
-        </form>
+                <button type="submit">시작</button>
 
-        <hr>
+            </form>
 
-        <p>{message}</p>
+            <hr>
 
-        <h3>해석</h3>
-        <p>{kor}</p>
+            <p class="message">{message}</p>
 
-        <h3>섞인 문장</h3>
-        <p>{question}</p>
+            <div class="box">
+                <h2>해석</h2>
+                <p class="text">{kor}</p>
+            </div>
 
-        {answer_box}
+            <div class="box">
+                <h2>섞인 문장</h2>
+                <p class="text">{question}</p>
+            </div>
+
+            {answer_box}
+
+        </div>
 
     </body>
     </html>
@@ -181,16 +237,67 @@ def wrong():
     wrong_eng = session.get("wrong_eng", [])
     wrong_kor = session.get("wrong_kor", [])
 
-    result = "<h2>틀린 문장 복습</h2>"
+    result = """
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <title>틀린 문장 복습</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                max-width: 1000px;
+                margin: 30px auto;
+                padding: 20px;
+                background-color: #f5f5f5;
+            }
+
+            .container {
+                background-color: white;
+                padding: 25px;
+                border-radius: 10px;
+            }
+
+            .box {
+                background-color: #fafafa;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 15px;
+                margin-top: 20px;
+            }
+
+            .text {
+                white-space: pre-wrap;
+                word-break: break-word;
+                overflow-wrap: break-word;
+                line-height: 1.8;
+            }
+
+            a {
+                display: inline-block;
+                margin-top: 20px;
+            }
+        </style>
+    </head>
+
+    <body>
+    <div class="container">
+        <h1>틀린 문장 복습</h1>
+    """
 
     for i in range(len(wrong_eng)):
 
-        result += "<p>"
-        result += "해석: " + wrong_kor[i] + "<br>"
-        result += "정답: " + wrong_eng[i]
-        result += "</p><hr>"
+        result += '<div class="box">'
+        result += '<p class="text"><b>해석:</b> ' + wrong_kor[i] + '</p>'
+        result += '<p class="text"><b>정답:</b> ' + wrong_eng[i] + '</p>'
+        result += '</div>'
 
     result += '<a href="/">처음으로</a>'
+    result += """
+    </div>
+    </body>
+    </html>
+    """
 
     return result
 
